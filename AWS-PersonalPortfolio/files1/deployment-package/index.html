@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sreenivas Madugula — Senior Automation Leader &amp; UiPath Solution Architect</title>
+<meta name="description" content="Portfolio of Sreenivas Madugula, Senior Automation Leader and UiPath Solution Architect with 15+ years in enterprise automation, SOX compliance, and AWS cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14181F;
+    --surface: #1C222C;
+    --surface-raised: #232A36;
+    --border: #2C3543;
+    --text: #E8ECF1;
+    --text-muted: #8892A0;
+    --amber: #E8A33D;
+    --teal: #4FD1AE;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+    --max-width: 1080px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--amber); }
+
+  ::selection { background: var(--amber); color: var(--bg); }
+
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(20, 24, 31, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-mark {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--teal);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-family: var(--font-mono);
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-toggle { display: none; }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero {
+    padding: 88px 0 72px;
+    border-bottom: 1px solid var(--border);
+  }
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-muted);
+    background: var(--surface);
+  }
+  .status-chip .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 6px var(--teal);
+  }
+
+  h1.name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .role-title {
+    font-family: var(--font-mono);
+    color: var(--amber);
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    margin-bottom: 24px;
+  }
+  .hero-summary {
+    max-width: 620px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 40px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 11px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: border-color 0.15s ease, background 0.15s ease;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: var(--amber);
+    color: #16130A;
+    border-color: var(--amber);
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: #f0b45c; }
+  .btn-ghost {
+    color: var(--text);
+    background: transparent;
+  }
+  .btn-ghost:hover { border-color: var(--text-muted); }
+
+  /* ---------- TERMINAL (signature element) ---------- */
+  .terminal {
+    margin-top: 56px;
+    background: #10141B;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 620px;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .terminal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #3A4252;
+    display: inline-block;
+  }
+  .terminal-title {
+    margin-left: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .terminal-body {
+    padding: 18px 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    min-height: 110px;
+  }
+  .terminal-line { color: var(--text-muted); margin-bottom: 6px; }
+  .terminal-prompt { color: var(--teal); }
+  .terminal-output { color: var(--text); }
+  .cursor {
+    display: inline-block;
+    width: 7px;
+    height: 14px;
+    background: var(--amber);
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- SECTION SHELL ---------- */
+  section {
+    padding: 72px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--teal);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h2.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    margin-bottom: 32px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-text {
+    max-width: 700px;
+    color: var(--text-muted);
+    font-size: 1.02rem;
+  }
+  .about-text p + p { margin-top: 16px; }
+
+  /* ---------- EXPERIENCE (process log) ---------- */
+  .log-entry {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+  }
+  .log-entry:first-of-type { border-top: none; }
+  .log-timestamp {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--amber);
+    white-space: nowrap;
+    padding-top: 3px;
+  }
+  .log-role {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .log-org {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+  }
+  .log-lines { list-style: none; }
+  .log-lines li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    margin-bottom: 8px;
+  }
+  .log-lines li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-family: var(--font-mono);
+  }
+  .log-lines li strong { color: var(--text); font-weight: 600; }
+
+  @media (max-width: 640px) {
+    .log-entry { grid-template-columns: 1fr; gap: 8px; }
+  }
+
+  /* ---------- SKILLS (config blocks) ---------- */
+  .config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .config-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .config-key {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+  }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 4px 9px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+  }
+
+  /* ---------- CERTIFICATIONS (readout) ---------- */
+  .cert-list { list-style: none; }
+  .cert-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+  }
+  .cert-list li:first-child { border-top: none; }
+  .cert-check {
+    color: var(--teal);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 26px 28px;
+    max-width: 700px;
+  }
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 16px;
+  }
+  .project-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+  }
+  .project-card p { color: var(--text-muted); font-size: 0.95rem; }
+  .project-links {
+    margin-top: 18px;
+    display: flex;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .project-note {
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    border-left: 2px solid var(--border);
+    padding-left: 12px;
+  }
+
+  /* ---------- ASK / CHAT ---------- */
+  .chat-panel {
+    background: #10141B;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-width: 700px;
+    overflow: hidden;
+  }
+  .chat-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .chat-header .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .chat-log {
+    padding: 18px 16px;
+    min-height: 140px;
+    max-height: 340px;
+    overflow-y: auto;
+    font-size: 0.92rem;
+  }
+  .chat-msg { margin-bottom: 14px; }
+  .chat-msg .who {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .chat-msg.user .who { color: var(--amber); }
+  .chat-msg.assistant .who { color: var(--teal); }
+  .chat-msg p { color: var(--text); }
+  .chat-msg.placeholder p { color: var(--text-muted); font-style: italic; }
+  .chat-input-row {
+    display: flex;
+    border-top: 1px solid var(--border);
+  }
+  .chat-input-row input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 14px 16px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+  }
+  .chat-input-row input:focus { outline: none; }
+  .chat-input-row input::placeholder { color: var(--text-muted); }
+  .chat-input-row button {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    background: var(--amber);
+    color: #16130A;
+    border: none;
+    padding: 0 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .chat-input-row button:hover { background: #f0b45c; }
+  .chat-input-row button:disabled {
+    background: var(--border);
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 48px 0 60px;
+  }
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .footer-links a { text-decoration: none; color: var(--text-muted); }
+  .footer-links a:hover { color: var(--text); }
+  .footer-note {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="nav-mark">sm://portfolio</span>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#ask">ask</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="status-row">
+      <span class="status-chip"><span class="dot"></span>AWS Certified AI Practitioner</span>
+      <span class="status-chip"><span class="dot"></span>AWS Certified Cloud Practitioner</span>
+      <span class="status-chip"><span class="dot"></span>15+ yrs enterprise automation</span>
+    </div>
+    <h1 class="name">Sreenivas Madugula</h1>
+    <div class="role-title">Senior Automation Leader &amp; UiPath Solution Architect</div>
+    <p class="hero-summary">
+      15+ years building and scaling enterprise automation programs across financial services,
+      retail, telecom, and regulated industries — with deep experience in SOX compliance
+      automation, secure bot governance, and AWS cloud deployment. Now extending that
+      background into AWS AI/ML engineering.
+    </p>
+    <div class="hero-actions">
+      <a href="#ask" class="btn btn-primary">Ask the AI assistant</a>
+      <a href="#experience" class="btn btn-ghost">View experience</a>
+    </div>
+
+    <div class="terminal" aria-hidden="true">
+      <div class="terminal-bar">
+        <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
+        <span class="terminal-title">assistant.log</span>
+      </div>
+      <div class="terminal-body" id="heroTerminal"></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">// 01 about</div>
+    <h2 class="section-title">Summary</h2>
+    <div class="about-text">
+      <p>
+        Senior Automation Leader and UiPath Solution Architect with 15+ years of experience
+        delivering enterprise-scale automation initiatives across financial services, retail,
+        telecom, and regulated industries. Proven expertise in building and scaling Automation
+        Centers of Excellence (CoE), modernizing operational and compliance processes, and
+        implementing resilient, secure automation solutions in cloud and hybrid environments.
+      </p>
+      <p>
+        Strong background in SOX compliance automation, audit workflow automation, secure bot
+        governance, and cloud-based deployment on AWS. Experienced in working across Agile
+        teams, mentoring engineers, and aligning automation strategy with enterprise risk,
+        governance, and operational resilience objectives. Currently expanding into AWS cloud
+        and AI/ML engineering, with hands-on experience in Amazon Bedrock and serverless
+        architecture — this site is the first result of that work.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">// 02 experience</div>
+    <h2 class="section-title">Process log</h2>
+
+    <div class="log-entry">
+      <div class="log-timestamp">2018 — present</div>
+      <div>
+        <div class="log-role">Senior Project Manager / Automation Lead</div>
+        <div class="log-org">Infosys Limited — AI &amp; Enterprise Automation</div>
+        <ul class="log-lines">
+          <li><strong>$2M annual savings</strong> — automated SOX compliance testing and audit evidence collection, improving control reliability and reducing manual risk exposure</li>
+          <li><strong>10,000+ hours saved annually</strong> — implemented automation for a large food distribution enterprise</li>
+          <li>Established and scaled an Automation Center of Excellence (CoE), including intake governance and security controls</li>
+          <li>Implemented role-based access control (RBAC) and secure bot credential management practices</li>
+          <li>Deployed automation workloads in AWS environments with secure configuration standards</li>
+          <li>Delivered time-sensitive RPA automation supporting regulated financial loan processing operations</li>
+          <li>Mentored automation engineers and architects across distributed teams</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="log-entry">
+      <div class="log-timestamp">2011 — 2018</div>
+      <div>
+        <div class="log-role">Lead Architect / Program Manager / Scrum Master</div>
+        <div class="log-org">Infosys Limited — Digital Commerce &amp; Enterprise Architecture</div>
+        <ul class="log-lines">
+          <li>Led architecture modernization initiatives improving system reliability and operational scalability</li>
+          <li>Directed Agile development teams delivering enterprise-scale commerce platforms</li>
+          <li>Managed incident tracking, configuration management, and production support workflows</li>
+          <li>Coordinated cross-functional teams across infrastructure, development, and business stakeholders</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">// 03 skills</div>
+    <h2 class="section-title">Config</h2>
+    <div class="config-grid">
+      <div class="config-block">
+        <div class="config-key">automation_platforms</div>
+        <div class="tag-list">
+          <span class="tag">UiPath</span><span class="tag">Power Automate</span>
+          <span class="tag">Blue Prism</span><span class="tag">Automation Anywhere</span>
+        </div>
+      </div>
+      <div class="config-block">
+        <div class="config-key">cloud</div>
+        <div class="tag-list">
+          <span class="tag">AWS EC2</span><span class="tag">Lambda</span>
+          <span class="tag">RDS</span><span class="tag">Bedrock</span>
+          <span class="tag">S3</span><span class="tag">API Gateway</span>
+        </div>
+      </div>
+      <div class="config-block">
+        <div class="config-key">languages</div>
+        <div class="tag-list">
+          <span class="tag">Python</span><span class="tag">Java</span>
+          <span class="tag">C#</span><span class="tag">VB.Net</span>
+          <span class="tag">JavaScript</span><span class="tag">PL/SQL</span>
+        </div>
+      </div>
+      <div class="config-block">
+        <div class="config-key">databases</div>
+        <div class="tag-list">
+          <span class="tag">Oracle</span><span class="tag">MS SQL Server</span>
+          <span class="tag">IBM DB2</span>
+        </div>
+      </div>
+      <div class="config-block">
+        <div class="config-key">operating_systems</div>
+        <div class="tag-list">
+          <span class="tag">Windows</span><span class="tag">Linux</span>
+          <span class="tag">Unix</span><span class="tag">MacOS</span>
+        </div>
+      </div>
+      <div class="config-block">
+        <div class="config-key">governance_security</div>
+        <div class="tag-list">
+          <span class="tag">SOX compliance</span><span class="tag">RBAC</span>
+          <span class="tag">Credential vaults</span><span class="tag">Audit logging</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="eyebrow">// 04 certifications</div>
+    <h2 class="section-title">Readout</h2>
+    <ul class="cert-list">
+      <li><span class="cert-check">PASS</span> AWS Certified AI Practitioner</li>
+      <li><span class="cert-check">PASS</span> AWS Certified Cloud Practitioner</li>
+      <li><span class="cert-check">PASS</span> UiPath Solution Architect</li>
+      <li><span class="cert-check">PASS</span> Certified Blue Prism Technical Architect</li>
+      <li><span class="cert-check">PASS</span> Automation Anywhere Certified Advanced RPA Professional</li>
+      <li><span class="cert-check">PASS</span> Certified ScrumMaster</li>
+      <li><span class="cert-check">PASS</span> Oracle Certified Associate, Java SE 8 Programmer</li>
+      <li><span class="cert-check">PASS</span> Machine Learning Foundations — Cornell University</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">// 05 projects</div>
+    <h2 class="section-title">Builds</h2>
+    <div class="project-card">
+      <h3>AI-Powered Portfolio Site</h3>
+      <div class="project-stack">
+        <span class="tag">S3</span><span class="tag">CloudFront</span>
+        <span class="tag">Lambda</span><span class="tag">API Gateway</span>
+        <span class="tag">Bedrock Knowledge Base</span>
+      </div>
+      <p>
+        This site, deployed as a fully serverless AWS application. A static front end on
+        S3 + CloudFront, backed by a Lambda + API Gateway orchestrator that queries a Bedrock
+        Knowledge Base for retrieval-augmented answers about my background and experience —
+        built to apply the AWS AI Practitioner and Cloud Practitioner certifications hands-on.
+      </p>
+      <div class="project-links">
+        <a href="#">GitHub repo →</a>
+      </div>
+      <div class="project-note">
+        first build in a growing set of hands-on AWS/AI projects — check back for more
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ask" style="border-bottom: none;">
+  <div class="wrap">
+    <div class="eyebrow">// 06 ask</div>
+    <h2 class="section-title">Ask the assistant</h2>
+    <p style="color: var(--text-muted); max-width: 620px; margin-bottom: 24px; font-size: 0.95rem;">
+      This runs on Amazon Bedrock with retrieval over my resume and project notes.
+      Ask about certifications, experience, or specific projects.
+    </p>
+    <div class="chat-panel">
+      <div class="chat-header"><span class="dot"></span> bedrock-assistant · idle</div>
+      <div class="chat-log" id="chatLog">
+        <div class="chat-msg placeholder">
+          <p>No messages yet — ask a question below to get started.</p>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="e.g. What AWS certifications does Sreenivas have?" maxlength="500">
+        <button id="chatSend">Ask</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <ul class="footer-links">
+      <li><a href="mailto:sreenivas.madugula@outlook.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/sreenivas-madugula">LinkedIn</a></li>
+      <li><a href="#">GitHub</a></li>
+    </ul>
+    <div class="footer-note">Dallas, TX · Built on AWS</div>
+  </div>
+</footer>
+
+<script>
+  // ---------- Hero terminal type animation ----------
+  (function() {
+    const el = document.getElementById('heroTerminal');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const query = "What automation experience does Sreenivas have?";
+    const answer = "15+ years leading enterprise automation programs — including $2M in annual savings from automating SOX compliance testing.";
+
+    if (reduceMotion) {
+      el.innerHTML =
+        '<div class="terminal-line"><span class="terminal-prompt">&gt; </span>' + query + '</div>' +
+        '<div class="terminal-output">' + answer + '</div>';
+      return;
+    }
+
+    let i = 0;
+    const promptLine = document.createElement('div');
+    promptLine.className = 'terminal-line';
+    const promptSpan = document.createElement('span');
+    promptSpan.className = 'terminal-prompt';
+    promptSpan.textContent = '> ';
+    promptLine.appendChild(promptSpan);
+    const promptText = document.createElement('span');
+    promptLine.appendChild(promptText);
+    el.appendChild(promptLine);
+
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    promptLine.appendChild(cursor);
+
+    function typeQuery() {
+      if (i < query.length) {
+        promptText.textContent += query.charAt(i);
+        i++;
+        setTimeout(typeQuery, 38);
+      } else {
+        cursor.remove();
+        setTimeout(typeAnswer, 500);
+      }
+    }
+
+    let j = 0;
+    function typeAnswer() {
+      const outLine = document.createElement('div');
+      outLine.className = 'terminal-output';
+      el.appendChild(outLine);
+      function step() {
+        if (j < answer.length) {
+          outLine.textContent += answer.charAt(j);
+          j++;
+          setTimeout(step, 14);
+        }
+      }
+      step();
+    }
+
+    setTimeout(typeQuery, 400);
+  })();
+
+  // ---------- Chat widget ----------
+  // TODO: set this to your deployed Lambda Function URL (or API Gateway endpoint)
+  // once the backend is live, e.g.:
+  // const API_ENDPOINT = "https://xxxxxxxxxx.lambda-url.us-east-1.on.aws/";
+  const API_ENDPOINT = "";
+
+  const chatLog = document.getElementById('chatLog');
+  const chatInput = document.getElementById('chatInput');
+  const chatSend = document.getElementById('chatSend');
+
+  function addMessage(role, text) {
+    const placeholder = chatLog.querySelector('.placeholder');
+    if (placeholder) placeholder.remove();
+
+    const msg = document.createElement('div');
+    msg.className = 'chat-msg ' + role;
+    const who = document.createElement('div');
+    who.className = 'who';
+    who.textContent = role === 'user' ? 'You' : 'Assistant';
+    const p = document.createElement('p');
+    p.textContent = text;
+    msg.appendChild(who);
+    msg.appendChild(p);
+    chatLog.appendChild(msg);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  async function sendQuestion() {
+    const question = chatInput.value.trim();
+    if (!question) return;
+
+    addMessage('user', question);
+    chatInput.value = '';
+    chatSend.disabled = true;
+
+    if (!API_ENDPOINT) {
+      addMessage('assistant', "The backend isn't connected yet — once the Lambda function is deployed, this will answer from Sreenivas's resume and project notes.");
+      chatSend.disabled = false;
+      return;
+    }
+
+    try {
+      const res = await fetch(API_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        addMessage('assistant', data.answer || "No answer returned.");
+      } else {
+        addMessage('assistant', data.error || "Something went wrong. Please try again.");
+      }
+    } catch (err) {
+      addMessage('assistant', "Couldn't reach the assistant right now. Please try again shortly.");
+    } finally {
+      chatSend.disabled = false;
+    }
+  }
+
+  chatSend.addEventListener('click', sendQuestion);
+  chatInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') sendQuestion();
+  });
+</script>
+
+</body>
+</html>

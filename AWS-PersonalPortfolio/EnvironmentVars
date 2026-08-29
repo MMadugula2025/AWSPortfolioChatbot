@@ -1,0 +1,42 @@
+# Static/derivable values
+export AWS_REGION="us-east-1"
+export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+export SITE_BUCKET="Mahati-portfolio-${ACCOUNT_ID}"
+export DOCS_BUCKET="Mahati-kb-docs-${ACCOUNT_ID}"
+export VECTOR_BUCKET="Mahati-kb-vectors-${ACCOUNT_ID}"
+export VECTOR_INDEX="Mahati-kb-index"
+export KB_NAME="Mahati-portfolio-kb"
+export LAMBDA_FUNCTION_NAME="portfolio-assistant"
+export EMBEDDING_MODEL_ARN="arn:aws:bedrock:${AWS_REGION}::foundation-model/amazon.titan-embed-text-v2:0"
+export GEN_MODEL_ARN="arn:aws:bedrock:${AWS_REGION}:${ACCOUNT_ID}:inference-profile/us.anthropic.claude-haiku-4-5-20251001-v1:0"
+export VECTOR_BUCKET_ARN="arn:aws:s3vectors:${AWS_REGION}:${ACCOUNT_ID}:bucket/${VECTOR_BUCKET}"
+export VECTOR_INDEX_ARN="${VECTOR_BUCKET_ARN}/index/${VECTOR_INDEX}"
+
+# Look up IAM role ARNs (already exist from earlier stages)
+export KB_ROLE_ARN=$(aws iam get-role --role-name PortfolioKBRole --query 'Role.Arn' --output text)
+export LAMBDA_ROLE_ARN=$(aws iam get-role --role-name PortfolioLambdaRole --query 'Role.Arn' --output text)
+
+# Look up the Knowledge Base ID by name
+export KB_ID=$(aws bedrock-agent list-knowledge-bases --region "$AWS_REGION" \
+  --query "knowledgeBaseSummaries[?name=='${KB_NAME}'].knowledgeBaseId" --output text)
+
+# Look up the Data Source ID for that KB
+export DATA_SOURCE_ID=$(aws bedrock-agent list-data-sources --knowledge-base-id "$KB_ID" --region "$AWS_REGION" \
+  --query 'dataSourceSummaries[0].dataSourceId' --output text)
+
+# Look up the CloudFront distribution (matching by comment we set earlier)
+export DIST_ID=$(aws cloudfront list-distributions \
+  --query "DistributionList.Items[?Comment=='Mahati portfolio site'].Id" --output text)
+export DIST_ARN=$(aws cloudfront list-distributions \
+  --query "DistributionList.Items[?Comment=='Mahati portfolio site'].ARN" --output text)
+export DIST_DOMAIN=$(aws cloudfront list-distributions \
+  --query "DistributionList.Items[?Comment=='Mahati portfolio site'].DomainName" --output text)
+
+# Confirm everything populated
+echo "ACCOUNT_ID: $ACCOUNT_ID"
+echo "KB_ROLE_ARN: $KB_ROLE_ARN"
+echo "LAMBDA_ROLE_ARN: $LAMBDA_ROLE_ARN"
+echo "KB_ID: $KB_ID"
+echo "DATA_SOURCE_ID: $DATA_SOURCE_ID"
+echo "DIST_ID: $DIST_ID"
+echo "DIST_DOMAIN: $DIST_DOMAIN"

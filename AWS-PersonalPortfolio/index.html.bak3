@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mahati Madugula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF7F2;
+    --bg-panel: #FFFFFF;
+    --lavender: #E9E4F5;
+    --peach: #FBE3D6;
+    --sage: #E2EFE0;
+    --sky: #DCEAF5;
+    --ink: #33303A;
+    --ink-soft: #6E6A76;
+    --ink-faint: #A7A2AF;
+    --accent-plum: #8E7BAE;
+    --accent-coral: #E8967A;
+    --accent-sage: #7FAE8C;
+    --accent-sky: #6FA0C4;
+    --border: #EAE3D8;
+    --radius-lg: 22px;
+    --radius-md: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 56px 20px 96px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -10%;
+    z-index: -1;
+    background:
+      radial-gradient(38% 32% at 14% 12%, var(--lavender), transparent 100%),
+      radial-gradient(34% 30% at 86% 6%, var(--peach), transparent 100%),
+      radial-gradient(36% 32% at 90% 82%, var(--sky), transparent 100%),
+      radial-gradient(30% 28% at 8% 88%, var(--sage), transparent 100%);
+    filter: blur(70px);
+    opacity: 0.65;
+    pointer-events: none;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 920px;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 44px;
+  }
+
+  .avatar-mark {
+    flex-shrink: 0;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--lavender), var(--sky));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--accent-plum);
+    border: 3px solid var(--bg-panel);
+    box-shadow: 0 4px 18px rgba(142, 123, 174, 0.18);
+  }
+
+  .hero-text h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 2.1rem;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-text p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 540px;
+  }
+
+  .socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+    transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .socials a:hover {
+    transform: translateY(-2px);
+    color: var(--accent-plum);
+    border-color: var(--accent-plum);
+  }
+
+  .socials svg { width: 16px; height: 16px; }
+
+  /* ---- Tabs ---- */
+  .tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-panel);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .tab[data-tab="experience"] .dot { background: var(--accent-sky); }
+  .tab[data-tab="projects"] .dot { background: var(--accent-coral); }
+  .tab[data-tab="about"] .dot { background: var(--accent-sage); }
+
+  .tab:hover {
+    border-color: var(--accent-plum);
+    color: var(--ink);
+  }
+
+  .tab.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  .tab.active .dot { background: #fff; }
+
+  /* ---- Content panel ---- */
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px 34px;
+    margin: 20px 0 28px;
+    min-height: 120px;
+    box-shadow: 0 10px 30px rgba(60, 50, 40, 0.05);
+  }
+
+  .entry {
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 4px;
+  }
+
+  .entry-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .entry-meta {
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+
+  .entry-sub {
+    font-size: 0.92rem;
+    color: var(--accent-plum);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .entry ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+
+  .entry li {
+    color: var(--ink-soft);
+    font-size: 0.93rem;
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--sky);
+    color: var(--accent-sky);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--peach);
+    color: var(--accent-coral);
+    margin-left: 8px;
+  }
+
+  /* About panel specifics */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about-bio {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .contact-list a, .contact-list span {
+    font-size: 0.92rem;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .contact-list a:hover { color: var(--accent-plum); }
+
+  .contact-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--lavender);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .highlight-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .highlight-chip {
+    background: var(--sage);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    color: #3F5A46;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* ---- Chat ---- */
+  .chat-section {
+    margin-top: 32px;
+    margin-bottom: 56px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px 20px;
+    height: 480px;
+    max-height: 480px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .chat-label {
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    margin: 0 0 12px;
+    font-style: italic;
+  }
+
+  .chat-log {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-right: 4px;
+    margin-bottom: 14px;
+  }
+
+  .msg {
+    max-width: 78%;
+    padding: 11px 16px;
+    border-radius: 16px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    flex-shrink: 0;
+  }
+
+  .msg.user {
+    align-self: flex-end;
+    background: var(--ink);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .msg.bot {
+    align-self: flex-start;
+    background: var(--lavender);
+    color: var(--ink);
+    border-bottom-left-radius: 4px;
+  }
+
+  .chat-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 6px 6px 20px;
+  }
+
+  #chat-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem;
+    padding: 12px 0;
+    color: var(--ink);
+  }
+
+  #chat-input::placeholder { color: var(--ink-faint); }
+
+  #send-btn {
+    background: var(--accent-plum);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 11px 24px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.18s ease;
+    flex-shrink: 0;
+  }
+
+  #send-btn:hover { background: #7A6798; }
+
+  @media (max-width: 640px) {
+    .hero { flex-direction: column; text-align: center; gap: 16px; }
+    .socials { justify-content: center; }
+    .panel { padding: 24px 20px; }
+    .entry-head { flex-direction: column; }
+    .chat-section { padding: 16px 16px 16px; height: 420px; max-height: 420px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="avatar-mark">MM</div>
+    <div class="hero-text">
+      <h1>Hi, I'm Mahati</h1>
+      <p>Statistics &amp; Data Science student at UT Austin, building things at the intersection of data, machine learning, and product. Explore my work below, or ask me anything.</p>
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.29 2.38 4.29 5.48v6.26zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a href="#" aria-label="GitHub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.4 9.4 0 0 1 2.5-.34c.85 0 1.7.11 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+        </a>
+        <a href="mailto:mahati.madugula@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="experience"><span class="dot"></span>Experience</button>
+    <button class="tab" data-tab="projects"><span class="dot"></span>Projects</button>
+    <button class="tab" data-tab="about"><span class="dot"></span>Contact &amp; About</button>
+  </div>
+
+  <div class="panel" id="panel"></div>
+
+  <div class="chat-section">
+    <p class="chat-label">Or just ask me anything ↓</p>
+    <div class="chat-log" id="chat-log"></div>
+    <div class="chat-bar">
+      <input type="text" id="chat-input" placeholder="Ask me anything about myself..." autocomplete="off" />
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const content = {
+    experience: [
+      {
+        title: "Freshman Research Initiative (FRI) — Big Data in Biology Stream",
+        sub: "Undergraduate Researcher · Advisors: Matt Bramble & Dhivya Arasappan",
+        meta: "Jan. 2026 – Present",
+        bullets: [
+          "Built scalable, high-performance data processing pipelines on TACC distributed computing clusters using Python (Pandas, NumPy) and Linux to process genome-wide RNA-seq data from 126 COVID-19 patient samples, including preprocessing, normalization, log transformation, feature selection, and PCA.",
+          "Designed analytical workflows for genome-wide differential gene expression testing and Reactome pathway enrichment, translating biological questions into testable statistical hypotheses across thousands of features.",
+          "Built and evaluated a K-Nearest Neighbors classification model to predict patient severity groups from expression profiles, achieving up to 90% classification accuracy."
+        ],
+        tags: ["Python", "Pandas", "PCA", "KNN", "TACC HPC"]
+      },
+      {
+        title: "UTEP Coding Like A Data Miner Internship",
+        sub: "Data Analytics Intern",
+        meta: "Jul. 2023",
+        bullets: [
+          "Analyzed social media discourse surrounding animal testing to identify sentiment patterns, recurring ethical themes, and differences in perceptions of animal welfare.",
+          "Collected and analyzed 400 tweets across 4 hashtags via the Twitter API in Python, preprocessing and deduplicating data down to 90 unique entries and engineering new categorical features.",
+          "Developed data visualizations in Matplotlib and Seaborn to communicate sentiment analysis results and recommend research directions."
+        ],
+        tags: ["Python", "Twitter API", "Matplotlib", "Seaborn"]
+      }
+    ],
+    projects: [
+      {
+        title: "FAERS Explorer",
+        sub: "Personal Project",
+        meta: "Aug. 2026",
+        bullets: [
+          "Built an interactive Streamlit dashboard on top of an end-to-end Python/pandas ETL pipeline, cleaning and joining 4 quarters (1.7GB) of raw FDA Adverse Event data into an indexed SQLite database.",
+          "Fixed a major performance bottleneck by adding database indexes and rewriting a slow pandas calculation as a SQL GROUP BY query, cutting search times to under a second.",
+          "Engineered a percentage-based KPI comparing each drug's serious outcome rate against the dataset average, solving a misleading-raw-counts problem.",
+          "Shipped 6 interactive Plotly visualizations, deployed publicly with built-in data limitation disclosures."
+        ],
+        tags: ["Python", "SQLite", "Streamlit", "Plotly"]
+      },
+      {
+        title: "HERcapital",
+        sub: "FidHacks 2026 · Fidelity Investments Hackathon",
+        meta: "Jul. 2026",
+        badge: "3rd Place",
+        bullets: [
+          "Identified a financial-literacy gap for young women and led a 4-person team through a 48-hour build of a full-stack mobile financial wellness app.",
+          "Owned the system architecture for the community forum, designing the relational database schema and data flow between user profiles, posts, and backend logic.",
+          "Implemented a spending survey, expense categorization, financial literacy tools, and an AI assistant scoped to personal finance; pitched to industry professionals."
+        ],
+        tags: ["Full-Stack", "LLM APIs", "Database Design"]
+      },
+      {
+        title: "UTransport",
+        sub: "Texas Convergent",
+        meta: "Jan. 2026 – May 2026",
+        bullets: [
+          "Identified accessibility gaps in campus transportation affecting 50,000+ UT Austin students and scoped ride requests, live tracking, and dashboards.",
+          "Designed and tested rider/driver prototypes in Figma, turning research into wireframes that shaped build priorities.",
+          "Shipped an end-to-end mobile app with a React Native + TypeScript frontend and a Firebase backend."
+        ],
+        tags: ["React Native", "TypeScript", "Firebase", "Figma"]
+      }
+    ]
+  };
+
+  const aboutBio = "I'm a Statistics and Data Science student at The University of Texas at Austin, part of the College of Natural Sciences Honors Program (Polymathic Scholars). I'm passionate about turning messy, real-world data into insights that help people make decisions — from flagging high-severity patient profiles in genomic data, to surfacing misleading trends in FDA adverse event reports, to building financial literacy tools for young women. I enjoy working across the full pipeline: ETL, statistical modeling, machine learning, and building the dashboards and apps that communicate it all clearly.";
+
+  const highlights = [
+    "3rd Place, FidHacks 2026 (Fidelity Investments)",
+    "AWS Certified AI Practitioner",
+    "3.96 GPA · Honors Program",
+    "90% accuracy KNN patient model"
+  ];
+
+  function renderExperienceOrProjects(items) {
+    return items.map(item => `
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">${item.title}${item.badge ? `<span class="badge">${item.badge}</span>` : ''}</span>
+          <span class="entry-meta">${item.meta}</span>
+        </div>
+        <div class="entry-sub">${item.sub}</div>
+        <ul>${item.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="tag-row">${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderAbout() {
+    return `
+      <div class="about-grid">
+        <div>
+          <div class="entry-title" style="margin-bottom:10px;">About Me</div>
+          <p class="about-bio">${aboutBio}</p>
+          <div class="highlight-row">
+            ${highlights.map(h => `<div class="highlight-chip">${h}</div>`).join('')}
+          </div>
+        </div>
+        <div>
+          <div class="entry-title" style="margin-bottom:10px;">Contact</div>
+          <div class="contact-list">
+            <a href="mailto:mahati.madugula@gmail.com"><span class="contact-icon">✉️</span> mahati.madugula@gmail.com</a>
+            <a href="tel:+14694285616"><span class="contact-icon">📱</span> +1 (469) 428-5616</a>
+            <a href="#" target="_blank" rel="noopener"><span class="contact-icon">💼</span> LinkedIn</a>
+            <a href="#" target="_blank" rel="noopener"><span class="contact-icon">💻</span> GitHub</a>
+            <span><span class="contact-icon">📍</span> McKinney, TX</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTab(tab) {
+    const panel = document.getElementById('panel');
+    if (tab === 'experience') panel.innerHTML = renderExperienceOrProjects(content.experience);
+    else if (tab === 'projects') panel.innerHTML = renderExperienceOrProjects(content.projects);
+    else if (tab === 'about') panel.innerHTML = renderAbout();
+  }
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderTab(tab.dataset.tab);
+    });
+  });
+
+  renderTab('experience');
+
+  // ---- Chat ----
+  // This gets filled in at deploy time, e.g.:
+  // sed -i.bak "s|const API_ENDPOINT = \"\";|const API_ENDPOINT = \"${FUNCTION_URL}\";|" index.html
+  const API_ENDPOINT = "https://txwrtjohwemuzcfhlfiajqjefe0umjnj.lambda-url.us-east-1.on.aws/";
+
+  const chatInput = document.getElementById('chat-input');
+  const sendBtn = document.getElementById('send-btn');
+  const chatLog = document.getElementById('chat-log');
+
+  function appendMessage(text, sender) {
+    const msg = document.createElement('div');
+    msg.className = 'msg ' + sender;
+    msg.textContent = text;
+    chatLog.appendChild(msg);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return msg;
+  }
+
+  async function handleSend() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+    appendMessage(text, 'user');
+    chatInput.value = '';
+
+    if (!API_ENDPOINT) {
+      appendMessage("API_ENDPOINT isn't set yet — this chat isn't wired up to a backend.", 'bot');
+      return;
+    }
+
+    const thinkingMsg = appendMessage('Thinking…', 'bot');
+
+    try {
+      const response = await fetch(API_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: text })
+      });
+
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
+
+      const data = await response.json();
+      const reply = data.answer || data.reply || data.response || data.message || JSON.stringify(data);
+      thinkingMsg.textContent = reply;
+      chatLog.scrollTop = chatLog.scrollHeight;
+    } catch (err) {
+      thinkingMsg.textContent = "Sorry, something went wrong reaching the server. Please try again.";
+      chatLog.scrollTop = chatLog.scrollHeight;
+      console.error('Chat request failed:', err);
+    }
+  }
+
+  sendBtn.addEventListener('click', handleSend);
+  chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleSend(); });
+</script>
+
+</body>
+</html>
